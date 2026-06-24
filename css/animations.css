@@ -1,0 +1,100 @@
+/* ============================================================
+   ANIMATIONS.CSS — Micro-animations & Gentle Fades
+   ============================================================ */
+
+/* Gentle Fade In Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1.000), 
+              transform 1s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delay Helpers */
+.reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.15s; }
+.reveal:nth-child(4) { transition-delay: 0.2s; }
+.reveal:nth-child(5) { transition-delay: 0.25s; }
+
+/* Subtle Floating Animation for Hero Badge & Avatars */
+.float-subtle {
+  animation: floatSubtle 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatSubtle {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Pulse Glow Animation for Interactive/Featured Elements */
+.glow-pulse {
+  animation: glowPulse 3s infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 5px rgba(6, 182, 212, 0.2), 
+                0 0 10px rgba(6, 182, 212, 0.1);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), 
+                0 0 25px rgba(6, 182, 212, 0.2);
+  }
+}
+
+/* Shimmer Animation for Badges/Buttons */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 55%
+  );
+  transform: rotate(45deg);
+  animation: shimmerEffect 4s infinite linear;
+}
+
+@keyframes shimmerEffect {
+  0% {
+    transform: translate(-30%, -30%) rotate(25deg);
+  }
+  100% {
+    transform: translate(30%, 30%) rotate(25deg);
+  }
+}
+
+/* Progress bar fill-up trigger state */
+.skill-bar-fill.fill-active {
+  /* This class triggers when visible on viewport */
+  width: var(--final-width) !important;
+}
+
+/* Hover scales */
+.hover-scale {
+  transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
