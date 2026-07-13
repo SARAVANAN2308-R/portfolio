@@ -11,13 +11,14 @@ const portfolioData = {
   // ─── PERSONAL INFO ────────────────────────────────────────
   personal: {
     name: "Saravanan R",
-    role: "Full Stack Developer & Software Engineer",
+    role: "Software Developer",
     about: [
-      "I'm a B.E. Electronics & Electrical Engineering student at Dr. N.G.P Institute of Technology — and the only student from my department selected for the Advanced IT Training Batch.",
-      "While most developers only see screens, I see the full system — from circuit boards to user interfaces. My EEE background gives me a unique engineering mindset that I bring to every line of code I write.",
-      "I am self-driven, passionate, and I don't need anyone to monitor my work. I show up, I build, and I deliver."
+      "I'm a B.E. Electronics & Electrical Engineering student at Dr. N.G.P Institute of Technology, with a strong passion for software development and building real-world applications.",
+      "My EEE background gives me a solid engineering foundation — I understand systems from hardware to software, which helps me write cleaner, more thoughtful code.",
+      "I am self-driven and passionate about continuous learning. I show up, I build, and I deliver."
     ],
-    email: "saravanan2305r@gmail.com", // update with real email
+    email: "sara23vanan05@gmail.com",
+    phone: "+91 8189889960", // replace with your actual number
     location: "Tamil Nadu, India",
     available: true,
     availableText: "Available for Internships & Full-Time Roles",
@@ -25,7 +26,7 @@ const portfolioData = {
       github: "https://github.com/SARAVANAN2308-R",
       linkedin: "https://www.linkedin.com/in/saravanan-r2305",
       leetcode: "https://leetcode.com/u/saravanan-23_05/",
-      resume: "assets/resume/Saravanan_R_Resume.pdf" // add your resume PDF here
+      resume: "assets/resume/Saravanan_R_Resume.pdf"
     }
   },
 
@@ -44,7 +45,7 @@ const portfolioData = {
       { name: "Electric Vehicle Workshop", issuer: "Industry Workshop", icon: "⚡" },
       { name: "IoT Training", issuer: "Triox Technology", icon: "🔌" }
     ],
-    highlight: "Only EEE student selected for the Advanced IT Training Batch"
+    highlight: "Selected for the Advanced IT Training Batch"
   },
 
   // ─── SKILLS ───────────────────────────────────────────────
@@ -55,41 +56,38 @@ const portfolioData = {
         name: "Languages",
         icon: "💻",
         items: [
-          { name: "Java", level: 90, color: "#F59E0B" },
-          { name: "JavaScript", level: 70, color: "#EAB308" },
-          { name: "C (Embedded)", level: 65, color: "#6366F1" },
-          { name: "HTML5", level: 75, color: "#F97316" },
-          { name: "CSS3", level: 75, color: "#3B82F6" }
+          { name: "Java" },
+          { name: "JavaScript (Beginner)" },
+          { name: "HTML5" },
+          { name: "CSS3" },
+          { name: "C" }
         ]
       },
       {
         name: "Frontend",
         icon: "🎨",
         items: [
-          { name: "React.js", level: 50, color: "#22D3EE" },
-          { name: "HTML / CSS", level: 75, color: "#8B5CF6" },
-          { name: "JavaScript (DOM)", level: 70, color: "#EAB308" },
-          { name: "Responsive Design", level: 70, color: "#10B981" }
+          { name: "React.js" },
+          { name: "HTML / CSS" },
+          { name: "Responsive Design" }
         ]
       },
       {
         name: "Database & Tools",
         icon: "🗄️",
         items: [
-          { name: "MySQL", level: 80, color: "#06B6D4" },
-          { name: "Supabase", level: 65, color: "#10B981" },
-          { name: "Git / GitHub", level: 60, color: "#F97316" },
-          { name: "VS Code", level: 85, color: "#3B82F6" }
+          { name: "MySQL" },
+          { name: "Git / GitHub" },
+          { name: "VS Code" }
         ]
       },
       {
-        name: "AI & Hardware",
+        name: "Hardware & AI Tools",
         icon: "🤖",
         items: [
-          { name: "ESP32 / Arduino", level: 75, color: "#8B5CF6" },
-          { name: "ChatGPT / Gemini", level: 80, color: "#10B981" },
-          { name: "GitHub Copilot", level: 70, color: "#6366F1" },
-          { name: "MPPT Systems", level: 70, color: "#F59E0B" }
+          { name: "ESP32 / Arduino" },
+          { name: "ChatGPT / Gemini" },
+          { name: "GitHub Copilot" }
         ]
       }
     ]
@@ -109,7 +107,7 @@ const portfolioData = {
       category: "Hardware + Software",
       badge: "🏆 Showstopper",
       badgeColor: "#F59E0B",
-      image: "assets/images/helios.png",
+      image: "assets/images/helios.jpg",
       github: "",
       demo: "",
       role: "Software Lead — Built the entire dashboard and ESP32 communication system",
@@ -147,7 +145,7 @@ const portfolioData = {
       category: "Hardware / EEE",
       badge: "🌱 Green Tech",
       badgeColor: "#10B981",
-      image: "",
+      image: "assets/images/solar.png",
       github: "",
       demo: "",
       role: "Circuit Design & Hardware Connections",
@@ -221,8 +219,8 @@ const portfolioData = {
   // ─── ACHIEVEMENTS ─────────────────────────────────────────
   achievements: [
     {
-      title: "Only EEE Student in Advanced IT Batch",
-      description: "Selected as the sole Electronics student for the college's advanced IT training program, competing among CS and IT peers.",
+      title: "Selected for Advanced IT Training",
+      description: "Selected for the college's Advanced IT training program from the EEE department, alongside CS and IT peers.",
       icon: "🏅",
       color: "#F59E0B",
       year: "2024"
@@ -287,16 +285,16 @@ const portfolioData = {
   // ─── JOURNEY TIMELINE ─────────────────────────────────────
   timeline: [
     {
-      year: "2021",
+      year: "2022",
       title: "Best Student — School",
-      description: "Awarded Best Student of the Year. First spark of ambition ignited.",
+      description: "Awarded Best Student of the Year at school. First spark of ambition ignited.",
       icon: "⭐",
       side: "left"
     },
     {
       year: "2023",
       title: "Joined Dr. N.G.P IT",
-      description: "Started B.E. EEE. Discovered a passion for coding beyond circuits.",
+      description: "Started B.E. EEE. Discovered a passion for coding and software development.",
       icon: "🎓",
       side: "right"
     },
@@ -309,8 +307,8 @@ const portfolioData = {
     },
     {
       year: "2024",
-      title: "Advanced IT Batch — Only EEE Student",
-      description: "Selected for the college's Advanced IT training program — the only student from EEE department.",
+      title: "Advanced IT Training",
+      description: "Selected for the college's Advanced IT training program from the EEE department.",
       icon: "🏅",
       side: "right"
     },
@@ -322,7 +320,7 @@ const portfolioData = {
       side: "left"
     },
     {
-      year: "2024",
+      year: "2025",
       title: "Hackathon Finalist & Paper Presentation",
       description: "Reached hackathon finals and presented research at Karpagam College.",
       icon: "🏆",
@@ -331,7 +329,7 @@ const portfolioData = {
     {
       year: "2025–Now",
       title: "Actively Growing",
-      description: "Deepening full-stack skills, exploring backend development, and building toward Software Engineering roles.",
+      description: "Deepening full-stack skills, exploring backend development, and building toward Software Developer roles.",
       icon: "⚡",
       side: "left"
     }
