@@ -45,7 +45,7 @@ const portfolioData = {
       { name: "Electric Vehicle Workshop", issuer: "Industry Workshop", icon: "⚡" },
       { name: "IoT Training", issuer: "Triox Technology", icon: "🔌" }
     ],
-    highlight: "Selected for the Advanced IT Training Batch"
+    highlight: "B.E. Electronics & Electrical Engineering"
   },
 
   // ─── SKILLS ───────────────────────────────────────────────
@@ -216,15 +216,69 @@ const portfolioData = {
     // ── ADD NEW EXPERIENCE BELOW ──
   ],
 
+  // ─── CERTIFICATIONS ──────────────────────────────────────
+  // Add your certificate details, links, or images here!
+  certificationsList: [
+    {
+      id: 1,
+      title: "NPTEL Certification",
+      issuer: "NPTEL",
+      year: "2024",
+      icon: "🏛️",
+      category: "Online Course",
+      description: "Completed NPTEL certification course, demonstrating dedication to structured engineering and technical domain learning.",
+      link: "", // Add URL to certificate view/download or verification link
+      image: "" // Add asset image path if available, e.g. "assets/images/nptel.jpg"
+    },
+    {
+      id: 2,
+      title: "LinkedIn Learning Certificates",
+      issuer: "LinkedIn",
+      year: "2024",
+      icon: "💼",
+      category: "Self-Paced Learning",
+      description: "Earned certifications covering modern web development, software engineering practices, and core programming skills.",
+      link: "",
+      image: ""
+    },
+    {
+      id: 3,
+      title: "Electric Vehicle Workshop",
+      issuer: "Industry Workshop",
+      year: "2024",
+      icon: "⚡",
+      category: "Hands-on Workshop",
+      description: "Participated in an inter-college Electric Vehicle workshop gaining practical insight into EV architecture and clean energy technology.",
+      link: "",
+      image: ""
+    },
+    {
+      id: 4,
+      title: "IoT Training Certification",
+      issuer: "Triox Technology",
+      year: "2024",
+      icon: "🔌",
+      category: "Industrial Training",
+      description: "Completed hands-on IoT training focusing on microcontrollers, sensor integration, embedded systems, and real-time data connectivity.",
+      link: "",
+      image: ""
+    }
+    // ── ADD NEW CERTIFICATE BELOW ──
+    // {
+    //   id: 5,
+    //   title: "Your Certificate Name",
+    //   issuer: "Issuing Organization",
+    //   year: "2024",
+    //   icon: "📜",
+    //   category: "Category Name",
+    //   description: "Brief summary of what you learned or achieved...",
+    //   link: "https://certificate-link.com",
+    //   image: "assets/images/certificate.jpg"
+    // }
+  ],
+
   // ─── ACHIEVEMENTS ─────────────────────────────────────────
   achievements: [
-    {
-      title: "Selected for Advanced IT Training",
-      description: "Selected for the college's Advanced IT training program from the EEE department, alongside CS and IT peers.",
-      icon: "🏅",
-      color: "#F59E0B",
-      year: "2024"
-    },
     {
       title: "Best Student of the Year",
       description: "Awarded Best Student of the Year at school level — recognized for academic excellence and overall contribution.",
@@ -307,31 +361,24 @@ const portfolioData = {
     },
     {
       year: "2024",
-      title: "Advanced IT Training",
-      description: "Selected for the college's Advanced IT training program from the EEE department.",
-      icon: "🏅",
-      side: "right"
-    },
-    {
-      year: "2024",
       title: "Built MyApp & Helios",
       description: "Launched two real-world projects — a student dashboard and an embedded energy system with live dashboard.",
       icon: "🚀",
-      side: "left"
+      side: "right"
     },
     {
       year: "2025",
       title: "Hackathon Finalist & Paper Presentation",
       description: "Reached hackathon finals and presented research at Karpagam College.",
       icon: "🏆",
-      side: "right"
+      side: "left"
     },
     {
       year: "2025–Now",
       title: "Actively Growing",
       description: "Deepening full-stack skills, exploring backend development, and building toward Software Developer roles.",
       icon: "⚡",
-      side: "left"
+      side: "right"
     }
     // ── ADD NEW MILESTONES BELOW ──
   ],

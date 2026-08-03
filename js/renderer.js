@@ -13,7 +13,7 @@ class PortfolioRenderer {
   // ── HERO ──────────────────────────────────────────────────
   renderHero() {
     const { personal, education } = this.data;
-    const el = document.getElementById('heroContent');
+    const el = document.getElementById("heroContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -53,12 +53,17 @@ class PortfolioRenderer {
       </div>
     `;
 
-    this.startTypingEffect(['Software Developer', 'Problem Solver', 'Web Developer', 'Java Developer']);
+    this.startTypingEffect([
+      "Software Developer",
+      "Full Stack Developer",
+    ]);
   }
 
   startTypingEffect(roles) {
-    let roleIndex = 0, charIndex = 0, isDeleting = false;
-    const el = document.getElementById('typedRole');
+    let roleIndex = 0,
+      charIndex = 0,
+      isDeleting = false;
+    const el = document.getElementById("typedRole");
     if (!el) return;
 
     const type = () => {
@@ -87,7 +92,7 @@ class PortfolioRenderer {
   // ── ABOUT ─────────────────────────────────────────────────
   renderAbout() {
     const { personal, education } = this.data;
-    const el = document.getElementById('aboutContent');
+    const el = document.getElementById("aboutContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -95,7 +100,7 @@ class PortfolioRenderer {
         <div class="about-text">
           <div class="section-badge">About Me</div>
           <h2 class="section-title">Engineering Mind.<br><span class="gradient-text">Developer Soul.</span></h2>
-          ${personal.about.map(p => `<p class="about-para">${p}</p>`).join('')}
+          ${personal.about.map((p) => `<p class="about-para">${p}</p>`).join("")}
           <div class="about-stats">
             <div class="stat-card">
               <span class="stat-number">8.40</span>
@@ -161,7 +166,9 @@ class PortfolioRenderer {
           <div class="certifications-card">
             <h4>Certifications</h4>
             <div class="cert-list">
-              ${education.certifications.map(c => `
+              ${education.certifications
+                .map(
+                  (c) => `
                 <div class="cert-item">
                   <span class="cert-icon">${c.icon}</span>
                   <div>
@@ -169,7 +176,9 @@ class PortfolioRenderer {
                     <div class="cert-issuer">${c.issuer}</div>
                   </div>
                 </div>
-              `).join('')}
+              `,
+                )
+                .join("")}
             </div>
           </div>
         </div>
@@ -179,7 +188,7 @@ class PortfolioRenderer {
 
   // ── SKILLS ────────────────────────────────────────────────
   renderSkills() {
-    const el = document.getElementById('skillsContent');
+    const el = document.getElementById("skillsContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -189,30 +198,38 @@ class PortfolioRenderer {
         <p class="section-subtitle">Skills built through real projects and continuous self-learning</p>
       </div>
       <div class="skills-grid">
-        ${this.data.skills.categories.map(cat => `
+        ${this.data.skills.categories
+          .map(
+            (cat) => `
           <div class="skill-category-card reveal">
             <div class="skill-cat-header">
               <span class="skill-cat-icon">${cat.icon}</span>
               <h3 class="skill-cat-name">${cat.name}</h3>
             </div>
             <div class="skill-tags">
-              ${cat.items.map(skill => `
+              ${cat.items
+                .map(
+                  (skill) => `
                 <span class="skill-tag-pill">${skill.name}</span>
-              `).join('')}
+              `,
+                )
+                .join("")}
             </div>
           </div>
-        `).join('')}
+        `,
+          )
+          .join("")}
       </div>
     `;
   }
 
   // ── PROJECTS ──────────────────────────────────────────────
   renderProjects() {
-    const el = document.getElementById('projectsContent');
+    const el = document.getElementById("projectsContent");
     if (!el) return;
 
-    const featured = this.data.projects.find(p => p.highlight);
-    const others = this.data.projects.filter(p => !p.highlight);
+    const featured = this.data.projects.find((p) => p.highlight);
+    const others = this.data.projects.filter((p) => !p.highlight);
 
     el.innerHTML = `
       <div class="section-header">
@@ -221,7 +238,9 @@ class PortfolioRenderer {
         <p class="section-subtitle">Real projects solving real problems — from web apps to hardware systems</p>
       </div>
 
-      ${featured ? `
+      ${
+        featured
+          ? `
         <div class="featured-project reveal">
           <div class="featured-badge">${featured.badge} Featured Project</div>
           <div class="featured-grid">
@@ -245,66 +264,83 @@ class PortfolioRenderer {
                 </div>
               </div>
               <div class="tech-tags">
-                ${featured.technologies.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                ${featured.technologies.map((t) => `<span class="tech-tag">${t}</span>`).join("")}
               </div>
               <div class="project-links">
-                ${featured.github ? `<a href="${featured.github}" target="_blank" class="btn btn-ghost btn-sm">🐙 GitHub</a>` : ''}
-                ${featured.demo ? `<a href="${featured.demo}" target="_blank" class="btn btn-primary btn-sm">🚀 Live Demo</a>` : ''}
+                ${featured.github ? `<a href="${featured.github}" target="_blank" class="btn btn-ghost btn-sm">🐙 GitHub</a>` : ""}
+                ${featured.demo ? `<a href="${featured.demo}" target="_blank" class="btn btn-primary btn-sm">🚀 Live Demo</a>` : ""}
               </div>
             </div>
             <div class="featured-image">
-              ${featured.image ? `<img src="${featured.image}" alt="${featured.title}" class="project-img" />` : `
+              ${
+                featured.image
+                  ? `<img src="${featured.image}" alt="${featured.title}" class="project-img" />`
+                  : `
                 <div class="project-img-placeholder">
                   <span>⚡</span>
                   <span>Dashboard Screenshot</span>
                   <span class="placeholder-note">Add image to assets/images/helios.png</span>
                 </div>
-              `}
+              `
+              }
               <div class="featured-status">
                 <span class="status-dot"></span> ${featured.status}
               </div>
             </div>
           </div>
         </div>
-      ` : ''}
+      `
+          : ""
+      }
 
       <div class="projects-grid">
-        ${others.map(p => `
+        ${others
+          .map(
+            (p) => `
           <div class="project-card reveal" data-id="${p.id}">
             <div class="project-card-header">
-              ${p.image ? `<img src="${p.image}" alt="${p.title}" class="project-card-img" />` : `
+              ${
+                p.image
+                  ? `<img src="${p.image}" alt="${p.title}" class="project-card-img" />`
+                  : `
                 <div class="project-card-img-placeholder">
-                  <span class="project-placeholder-icon">${p.category.includes('EEE') || p.category.includes('Hardware') ? '⚡' : '🚀'}</span>
+                  <span class="project-placeholder-icon">${p.category.includes("EEE") || p.category.includes("Hardware") ? "⚡" : "🚀"}</span>
                 </div>
-              `}
+              `
+              }
               <span class="project-badge" style="background: ${p.badgeColor}22; color: ${p.badgeColor}; border-color: ${p.badgeColor}44">${p.badge}</span>
             </div>
             <div class="project-card-body">
               <div class="project-category-tag">${p.category}</div>
               <h3 class="project-card-title">${p.title}</h3>
               <p class="project-card-desc">${p.description.substring(0, 160)}...</p>
-              <div class="project-role-tag">👤 ${p.role.split('—')[0].trim()}</div>
+              <div class="project-role-tag">👤 ${p.role.split("—")[0].trim()}</div>
               <div class="tech-tags">
-                ${p.technologies.slice(0, 4).map(t => `<span class="tech-tag">${t}</span>`).join('')}
-                ${p.technologies.length > 4 ? `<span class="tech-tag">+${p.technologies.length - 4} more</span>` : ''}
+                ${p.technologies
+                  .slice(0, 4)
+                  .map((t) => `<span class="tech-tag">${t}</span>`)
+                  .join("")}
+                ${p.technologies.length > 4 ? `<span class="tech-tag">+${p.technologies.length - 4} more</span>` : ""}
               </div>
             </div>
             <div class="project-card-footer">
               <span class="project-status"><span class="status-dot"></span>${p.status}</span>
               <div class="project-footer-links">
-                ${p.github ? `<a href="${p.github}" target="_blank" class="icon-link" title="GitHub">🐙</a>` : ''}
-                ${p.demo ? `<a href="${p.demo}" target="_blank" class="icon-link" title="Live Demo">🚀</a>` : ''}
+                ${p.github ? `<a href="${p.github}" target="_blank" class="icon-link" title="GitHub">🐙</a>` : ""}
+                ${p.demo ? `<a href="${p.demo}" target="_blank" class="icon-link" title="Live Demo">🚀</a>` : ""}
               </div>
             </div>
           </div>
-        `).join('')}
+        `,
+          )
+          .join("")}
       </div>
     `;
   }
 
   // ── TIMELINE ──────────────────────────────────────────────
   renderTimeline() {
-    const el = document.getElementById('timelineContent');
+    const el = document.getElementById("timelineContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -315,7 +351,9 @@ class PortfolioRenderer {
       </div>
       <div class="timeline-container">
         <div class="timeline-line"></div>
-        ${this.data.timeline.map((item, i) => `
+        ${this.data.timeline
+          .map(
+            (item, i) => `
           <div class="timeline-item ${item.side} reveal" style="--delay: ${i * 0.1}s">
             <div class="timeline-card">
               <div class="timeline-icon">${item.icon}</div>
@@ -327,14 +365,16 @@ class PortfolioRenderer {
             </div>
             <div class="timeline-dot"></div>
           </div>
-        `).join('')}
+        `,
+          )
+          .join("")}
       </div>
     `;
   }
 
   // ── ACHIEVEMENTS ──────────────────────────────────────────
   renderAchievements() {
-    const el = document.getElementById('achievementsContent');
+    const el = document.getElementById("achievementsContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -344,7 +384,9 @@ class PortfolioRenderer {
         <p class="section-subtitle">Recognition earned through hard work and dedication</p>
       </div>
       <div class="achievements-grid">
-        ${this.data.achievements.map((a, i) => `
+        ${this.data.achievements
+          .map(
+            (a, i) => `
           <div class="achievement-card reveal" style="--delay: ${i * 0.08}s">
             <div class="achievement-icon-wrap" style="background: ${a.color}18; border-color: ${a.color}33">
               <span class="achievement-icon">${a.icon}</span>
@@ -356,14 +398,87 @@ class PortfolioRenderer {
             </div>
             <div class="achievement-glow" style="background: radial-gradient(circle at 50% 100%, ${a.color}15, transparent 70%)"></div>
           </div>
-        `).join('')}
+        `,
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  // ── CERTIFICATIONS ────────────────────────────────────────
+  renderCertifications() {
+    const el = document.getElementById("certificationsContent");
+    if (!el) return;
+    const certs = this.data.certificationsList || [];
+    if (certs.length === 0) return;
+
+    el.innerHTML = `
+      <div class="section-header">
+        <div class="section-badge">Certifications</div>
+        <h2 class="section-title">Licenses & <span class="gradient-text">Certificates</span></h2>
+        <p class="section-subtitle">Click any certificate photo to view full credential details</p>
+      </div>
+      <div class="certifications-grid">
+        ${certs
+          .map((c, i) => {
+            const safeTitle = (c.title || "").replace(/'/g, "\\'");
+            const safeIssuer = (c.issuer || "").replace(/'/g, "\\'");
+            const imgSrc = c.image || "";
+
+            return `
+            <div class="cert-card reveal" style="--delay: ${i * 0.08}s">
+              <div class="cert-card-header">
+                <div class="cert-card-icon">${c.icon || "📜"}</div>
+                <span class="cert-card-badge">${c.year || "2024"}</span>
+              </div>
+              <div class="cert-card-body">
+                <div class="cert-card-category">${c.category || "Certification"}</div>
+                <h3 class="cert-card-title">${c.title}</h3>
+                <div class="cert-card-issuer">🏛️ ${c.issuer}</div>
+                <p class="cert-card-desc">${c.description}</p>
+                
+                <div class="cert-card-img-wrap" onclick="openCertModal('${imgSrc}', '${safeTitle}', '${safeIssuer}')" title="Click to view full photo">
+                  ${
+                    imgSrc
+                      ? `
+                    <img src="${imgSrc}" alt="${c.title}" class="cert-card-img" />
+                    <div class="cert-img-hover-overlay">
+                      <span>🔍 Click to View Photo</span>
+                    </div>
+                  `
+                      : `
+                    <div class="cert-card-img-placeholder">
+                      <span class="cert-placeholder-icon">📷</span>
+                      <span>View Certificate Photo</span>
+                    </div>
+                  `
+                  }
+                </div>
+              </div>
+              <div class="cert-card-footer">
+                <button class="btn btn-secondary btn-sm" onclick="openCertModal('${imgSrc}', '${safeTitle}', '${safeIssuer}')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <span>View Certificate</span>
+                </button>
+                ${
+                  c.link
+                    ? `
+                  <a href="${c.link}" target="_blank" class="icon-link" title="Verify Online Credential">↗</a>
+                `
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+          })
+          .join("")}
       </div>
     `;
   }
 
   // ── EXPERIENCE ────────────────────────────────────────────
   renderExperience() {
-    const el = document.getElementById('experienceContent');
+    const el = document.getElementById("experienceContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -373,7 +488,9 @@ class PortfolioRenderer {
         <p class="section-subtitle">Internships, leadership roles, and community contributions</p>
       </div>
       <div class="experience-grid">
-        ${this.data.experience.map((exp, i) => `
+        ${this.data.experience
+          .map(
+            (exp, i) => `
           <div class="experience-card reveal" style="--delay: ${i * 0.1}s">
             <div class="exp-icon">${exp.icon}</div>
             <div class="exp-body">
@@ -383,24 +500,26 @@ class PortfolioRenderer {
               <div class="exp-duration">📅 ${exp.duration}</div>
               <p class="exp-desc">${exp.description}</p>
               <div class="exp-tags">
-                ${exp.tags.map(t => `<span class="exp-tag">${t}</span>`).join('')}
+                ${exp.tags.map((t) => `<span class="exp-tag">${t}</span>`).join("")}
               </div>
             </div>
           </div>
-        `).join('')}
+        `,
+          )
+          .join("")}
       </div>
     `;
   }
 
   // ── TESTIMONIALS ──────────────────────────────────────────
   renderTestimonials() {
-    const el = document.getElementById('testimonialsContent');
+    const el = document.getElementById("testimonialsContent");
     if (!el) return;
-    const real = this.data.testimonials.filter(t => t.real);
+    const real = this.data.testimonials.filter((t) => t.real);
     if (real.length === 0) {
-      el.innerHTML = '';
-      const section = document.getElementById('testimonials');
-      if (section) section.style.display = 'none';
+      el.innerHTML = "";
+      const section = document.getElementById("testimonials");
+      if (section) section.style.display = "none";
       return;
     }
 
@@ -410,7 +529,9 @@ class PortfolioRenderer {
         <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
       </div>
       <div class="testimonials-grid">
-        ${real.map(t => `
+        ${real
+          .map(
+            (t) => `
           <div class="testimonial-card reveal">
             <div class="testimonial-quote">"${t.message}"</div>
             <div class="testimonial-author">
@@ -421,7 +542,9 @@ class PortfolioRenderer {
               </div>
             </div>
           </div>
-        `).join('')}
+        `,
+          )
+          .join("")}
       </div>
     `;
   }
@@ -429,7 +552,7 @@ class PortfolioRenderer {
   // ── CONTACT ───────────────────────────────────────────────
   renderContact() {
     const { personal } = this.data;
-    const el = document.getElementById('contactContent');
+    const el = document.getElementById("contactContent");
     if (!el) return;
 
     el.innerHTML = `
@@ -514,13 +637,13 @@ class PortfolioRenderer {
   // ── FOOTER ────────────────────────────────────────────────
   renderFooter() {
     const { personal } = this.data;
-    const el = document.getElementById('footerContent');
+    const el = document.getElementById("footerContent");
     if (!el) return;
 
     el.innerHTML = `
       <div class="footer-top">
         <div class="footer-brand">
-          <div class="footer-logo">${personal.name.split(' ')[0][0]}${personal.name.split(' ')[1]?.[0] || ''}</div>
+          <div class="footer-logo">${personal.name.split(" ")[0][0]}${personal.name.split(" ")[1]?.[0] || ""}</div>
           <div class="footer-name">${personal.name}</div>
           <div class="footer-role">${personal.role}</div>
         </div>
@@ -552,6 +675,7 @@ class PortfolioRenderer {
     this.renderProjects();
     this.renderTimeline();
     this.renderAchievements();
+    this.renderCertifications();
     this.renderExperience();
     this.renderTestimonials();
     this.renderContact();
